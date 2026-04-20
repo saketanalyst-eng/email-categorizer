@@ -4,17 +4,14 @@ WORKDIR /app
  
  
 COPY requirements.txt . 
- 
 RUN pip install --no-cache-dir -r requirements.txt 
  
 COPY app_complete.py . 
+COPY startup.sh . 
  
-# Create models directory if it doesn't exist 
+RUN chmod +x startup.sh 
 RUN mkdir -p models instance 
  
 EXPOSE 8080 
  
-ENV PORT=8080 
-ENV FLASK_ENV=production 
- 
-CMD ["gunicorn", "--bind", "0.0.0.0:8080", "app_complete:app"] 
+CMD ["./startup.sh"] 
