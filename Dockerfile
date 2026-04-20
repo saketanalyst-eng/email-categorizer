@@ -8,9 +8,9 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt 
  
 COPY app_complete.py . 
-COPY models/ ./models/ 
  
-RUN mkdir -p instance 
+# Create models directory if it doesn't exist 
+RUN mkdir -p models instance 
  
 EXPOSE 8080 
  
