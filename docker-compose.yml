@@ -1,0 +1,14 @@
+version: '3.8' 
+ 
+services: 
+  web: 
+    build: . 
+    container_name: email-categorizer-prod 
+    ports: 
+      - "5000:5000" 
+    volumes: 
+      - ./instance:/app/instance 
+      - ./models:/app/models 
+    env_file: 
+      - .env 
+    restart: unless-stopped 

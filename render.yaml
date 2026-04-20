@@ -1,0 +1,14 @@
+services: 
+  - type: web 
+    name: email-categorizer 
+    runtime: docker 
+    repo: https://github.com/YOUR_USERNAME/email-categorizer 
+    plan: free 
+    dockerfilePath: ./Dockerfile 
+    healthCheckPath: /login 
+    autoDeploy: true 
+    envVars: 
+      - key: SECRET_KEY 
+        generateValue: true 
+      - key: FLASK_ENV 
+        value: production 
